@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>hellotanuu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: purple;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+    .page {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .active {
+      display: flex;
+    }
+    button {
+      margin: 20px;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: white;
+      color: purple;
+    }
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 30px;
+      animation: float 6s infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+    .love-message {
+      font-size: 3em;
+      animation: pulse 1.5s infinite;
+      color: pink;
+      text-shadow: 2px 2px 5px white;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts Background -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Page 1: Welcome -->
+  <div class="page active" id="page1">
+    <p>HIIIII TANVI 💜🌸 KASHI AHES? 💐💕</p>
+    <button onclick="nextPage()">PROCEED ➡️</button>
+  </div>
+
+  <!-- Page 2: Question 1 -->
+  <div class="page" id="page2">
+    <p>💜 WOULD YOU GO ON A DATE WITH ME? 🌸💐</p>
+    <button onclick="nextPage()">YES 💕</button>
+    <button onclick="noOption()">NO 🚫</button>
+  </div>
+
+  <!-- Page 3: Question 2 -->
+  <div class="page" id="page3">
+    <p>💜 WOULD YOU STILL BE MY FOREVER? 🌹💐</p>
+    <button onclick="nextPage()">YES 💕</button>
+    <button onclick="noOption()">NO 🚫</button>
+  </div>
+
+  <!-- Page 4: Question 3 -->
+  <div class="page" id="page4">
+    <p>💜 WILL YOU PROMISE TO STAY BY ME AFTER THIS? 🌸💐</p>
+    <button onclick="nextPage()">YES 💕</button>
+    <button onclick="noOption()">NO 🚫</button>
+  </div>
+
+  <!-- Page 5: Apology -->
+  <div class="page" id="page5">
+    <p>🌸💕 I AM REALLY SORRY TANU 💜💐<br>FOR BEING UNAVAILABLE FOR THE PAST FEW WEEKS 🙏💔<br>PLEASE FORGIVE ME 💕</p>
+    <button onclick="nextPage()">NEXT ➡️</button>
+  </div>
+
+  <!-- Page 6: Final Love Message -->
+  <div class="page" id="page6">
+    <p class="love-message">💜🌸 I LOVE YOU TANU 💕🌹</p>
+    <p>💐 THANK YOU HONEY 💐</p>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    function nextPage() {
+      document.getElementById("page" + currentPage).classList.remove("active");
+      currentPage++;
+      document.getElementById("page" + currentPage).classList.add("active");
+    }
+
+    function noOption() {
+      alert("💜🌸💕 NO IS NOT AN OPTION BABY 💜🌸💕");
+    }
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💜";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
